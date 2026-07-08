@@ -1,0 +1,157 @@
+Login-Web/
+│
+├── index.html
+└── dashboard.html
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Sistem</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:360px;
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    color:#555;
+    font-weight:bold;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    border-color:#007bff;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.info{
+    margin-top:20px;
+    text-align:center;
+}
+
+.info a{
+    text-decoration:none;
+    color:#007bff;
+}
+
+#pesan{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>LOGIN SISTEM</h2>
+
+<form onsubmit="return login()">
+
+<div class="input-box">
+<label>ID Pengguna</label>
+<input type="text" id="id" placeholder="Masukkan ID" required>
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="password" placeholder="Masukkan Password" required>
+</div>
+
+<button type="submit">LOGIN</button>
+
+<div id="pesan"></div>
+
+<div class="info">
+<p><a href="#">Lupa Password?</a></p>
+<p>Belum punya akun? <a href="#">Daftar</a></p>
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function login(){
+
+let id=document.getElementById("id").value;
+let password=document.getElementById("password").value;
+
+let akunID="admin";
+let akunPassword="123456";
+
+if(id===akunID && password===akunPassword){
+    alert("Login Berhasil!");
+    window.location.href="dashboard.html";
+}else{
+    document.getElementById("pesan").innerHTML="❌ ID atau Password Salah!";
+    document.getElementById("pesan").style.color="red";
+}
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
